@@ -33,7 +33,7 @@ InKCre exposes an MCP Sink: external agents can recall information, read Blocks,
 - **Authoritative graph, derived support** — Blocks and Relations are authoritative; embeddings and lexical records are derived and rebuildable.
 - **Interpretation and bytes are different responsibilities** — Resolvers own meaning; Storage owns bytes.
 - **Persisted information outlives runtime enablement** — an installed decoder continues to interpret its persisted Blocks even when its Source is disabled.
-- **Peers around shared authority** — `impl-py`, `impl-ts`, and future runtimes are peers around a shared info-base, not a frontend/backend hierarchy. PostgreSQL owns shared persisted state.
+- **Peers around shared authority** — Python, TypeScript, Rust, and macOS Peers share one info-base. PostgreSQL owns shared persisted state.
 
 </details>
 
@@ -43,9 +43,14 @@ InKCre is a multi-repository project under active development.
 
 - [`InKCre/impl-py`](https://github.com/InKCre/impl-py) — Python peer; owns schema/migrations, `inkcre-cli`, and first-party Python extensions
 - [`InKCre/impl-ts`](https://github.com/InKCre/impl-ts) — TypeScript peer; web app, browser extension, and first-party TypeScript extensions
+- [`InKCre/impl-rs`](https://github.com/InKCre/impl-rs) — Rust core SDK and HTTP Peer
+- [`InKCre/impl-swift`](https://github.com/InKCre/impl-swift) — native macOS Peer
 - [`InKCre/ui`](https://github.com/InKCre/ui) — design system and `@inkcre/ui-web`
 - [`InKCre/docs`](https://github.com/InKCre/docs) — canonical product truth Hub and [inkcre.dev](https://inkcre.dev)
-- [`InKCre/ext-reg`](https://github.com/InKCre/ext-reg) — public Extension Registry
+- [`InKCre/ext-reg`](https://github.com/InKCre/ext-reg) — public Extension Registry, toolkit, and extension runtimes
+- [`InKCre/agent-skills`](https://github.com/InKCre/agent-skills) — shared Agent asset catalog and common instructions
+
+The [contribution guide](https://inkcre.dev/developer/contributing) routes changes to their owners. The [Kotlin CameraX sample](https://github.com/InKCre/impl-kotlin) is a historical Android project.
 
 ## Why "InKCre"?
 
