@@ -98,7 +98,7 @@ and must not be retained without an identified diagnostic consumer.
 
 ### Upstream dependency admission
 
-Some repositories validate a production-admitted artifact owned by another
+Some repositories validate a released artifact owned by another
 repository. A consumer may intentionally trail an additive upstream release;
 compatibility with its declared contract revision is the authority, not equality
 with the newest moving delivery. Synchronize generated projections when the
@@ -120,6 +120,11 @@ an exact current-main source SHA, builds the release output, verifies it, and
 deploys or publishes the artifact produced by that release run. It records enough
 source, artifact, run, and deployment identity to diagnose or roll back the
 release.
+
+For impl-py, the Demo follows the current verified `main` artifact. A Version PR
+merged into protected `main` authorizes publication of its exact artifact to the
+selected channel, `stable` by default. Publication and recovery use that
+version's source SHA even when `main` has advanced.
 
 When `main` requires strict latest-base pull-request checks and has no bypass,
 do not rerun the same validation on a `main` push. Main-push workflows invoke
@@ -159,7 +164,7 @@ required context.
 
 | Repository | Pull-request evidence | Main authority |
 | --- | --- | --- |
-| `impl-py` | Hermetic repository, dependency security, portable peer database, and isolated database-branch contracts | Canonical schema-bearing image publication, exact-image Heroku delivery, then `stable` admission |
+| `impl-py` | Hermetic repository, dependency security, portable peer database, and isolated database-branch contracts | Schema-bearing images from protected main, exact-image Demo deployment, and Version PR-directed channel publication |
 | `impl-ts` | `Workspace contract`, `Dependency review`, `client-web E2E`, and `client-webext E2E`; isolated Pages preview | Focused web release build and same-run production Pages delivery |
 | `ui` | `ui-web checks`; isolated runner-pushed Histoire preview | Changesets package publication and runner-pushed Histoire deployment |
 | `docs` | Website contract | Website release build and production Pages delivery |
@@ -178,7 +183,7 @@ compatibility identifiers, not product names; changing them requires coordinated
 workflow and protection updates without a gap in required evidence.
 
 For `impl-ts`, required E2E owns a fresh, data-free PostgreSQL runtime and
-runs the real immutable core service selected through its production-admitted
+runs the real immutable core service selected through the Core release
 `stable` channel. This proves current delivery remains compatible without
 requiring every unrelated pull request to regenerate the consumer's declared
 database projection. The human Pages preview proves the checked
