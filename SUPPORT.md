@@ -11,7 +11,7 @@ Report a concrete bug or propose a defined task in its implementation repository
 | macOS / Swift peer                                              | [impl-swift](https://github.com/InKCre/impl-swift/issues/new/choose)     |
 | UI components and design system                                 | [ui](https://github.com/InKCre/ui/issues/new/choose)                     |
 | User manual and developer guides                                | [docs](https://github.com/InKCre/docs/issues/new/choose)                 |
-| Extension Registry and Toolkit                                  | [ext-reg](https://github.com/InKCre/ext-reg/issues/new/choose)           |
+| Extension Developer Toolkit and legacy Registry code            | [ext-reg](https://github.com/InKCre/ext-reg/issues/new/choose)           |
 | Agent skills                                                    | [agent-skills](https://github.com/InKCre/agent-skills/issues/new/choose) |
 | Cross-repository collaboration and contribution workflow        | [.github](https://github.com/InKCre/.github/issues/new/choose)           |
 
