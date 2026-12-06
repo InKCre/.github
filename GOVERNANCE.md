@@ -88,6 +88,12 @@ controls:
 - names and resources are deterministic, isolated, and short-lived; and
 - cleanup and concurrency are explicit.
 
+Run candidate builds on a separate runner without deployment credentials. A
+default-branch controller can deploy the exact run's artifacts after it
+verifies their PR identity. Keep provider credentials in the delivery job and
+scope credentials given to running candidates to their own preview. Cleanup
+verifies current PR state before making provider changes.
+
 A pull-request workflow must not publish a canonical package or artifact, mutate
 a shared staging or production environment, or receive production authority.
 Fork pull requests receive no preview or production credentials.
