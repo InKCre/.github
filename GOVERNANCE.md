@@ -20,7 +20,7 @@ The enforcement scope is:
 - `InKCre/impl-kotlin` — Kotlin implementation (Android);
 - `InKCre/ui` — design system and UI package;
 - `InKCre/docs` — shared product Hub and documentation site;
-- `InKCre/ext-reg` — public Extension Registry service and catalog.
+- `InKCre/ext-reg` — Extension Developer Toolkit and legacy Registry implementation.
 
 `InKCre/.github` owns this organization policy and the default contribution
 files. It does not replace product or system truth in `InKCre/docs`.
@@ -115,11 +115,10 @@ organization-wide requirement.
 
 ### Protected-main release
 
-Protected `main` is the canonical release authority. A release workflow selects
-an exact current-main source SHA, builds the release output, verifies it, and
-deploys or publishes the artifact produced by that release run. It records enough
-source, artifact, run, and deployment identity to diagnose or roll back the
-release.
+Protected `main` is the canonical delivery authority. Each deployment or
+publication selects an exact protected source commit and verifies the artifact
+it delivers. Record the source SHA, artifact identity, workflow run, and any
+deployment identity for diagnosis and recovery.
 
 For impl-py, the Demo follows the current verified `main` artifact. A Version PR
 merged into protected `main` authorizes publication of its exact artifact to the
@@ -128,8 +127,8 @@ version's source SHA even when `main` has advanced.
 
 When `main` requires strict latest-base pull-request checks and has no bypass,
 do not rerun the same validation on a `main` push. Main-push workflows invoke
-release, deployment, and release-reconciliation owners directly; those owners
-still verify and build the exact current-main source they deliver.
+release, deployment, and release-reconciliation owners directly. Each owner
+verifies its selected source and artifact before delivery.
 
 For repositories that separate feature intent from release preparation, follow
 the optional [Release lifecycle guidance](RELEASING.md). Repository-local
@@ -168,12 +167,7 @@ required context.
 | `impl-ts` | `Workspace contract`, `Dependency review`, `client-web E2E`, and `client-webext E2E`; isolated Pages preview | Focused web release build and same-run production Pages delivery |
 | `ui` | `ui-web checks`; isolated runner-pushed Histoire preview | Changesets package publication and runner-pushed Histoire deployment |
 | `docs` | Website contract | Website release build and production Pages delivery |
-| `ext-reg` | `ext-reg checks`; CI-orchestrated trusted-controller CPython image preview built from the exact head, with per-PR Neon branches and R2 buckets for same-repository PRs | Exact-current-main native Registry verification and deployment through the protected production environment |
-
-For `ext-reg`, the preview workflow owns its build and transfers only built
-OCI images to a separate trusted delivery runner. The controller owns provider
-credentials; the candidate service receives only its own PostgreSQL branch and
-R2 bucket credentials. Closing the PR retires its app and deletes those resources.
+| `ext-reg` | Registry and Toolkit checks | Extension package publication. The public Registry and its PR preview deployment are retired. |
 
 Check names and commands remain repository-local implementation truth. The
 profiles standardize authority and evidence semantics, not identical jobs.

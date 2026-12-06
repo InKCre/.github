@@ -47,7 +47,7 @@ InKCre is a multi-repository project under active development.
 - [`InKCre/impl-swift`](https://github.com/InKCre/impl-swift) — native macOS Peer
 - [`InKCre/ui`](https://github.com/InKCre/ui) — design system and `@inkcre/ui-web`
 - [`InKCre/docs`](https://github.com/InKCre/docs) — canonical product truth Hub and [inkcre.dev](https://inkcre.dev)
-- [`InKCre/ext-reg`](https://github.com/InKCre/ext-reg) — public Extension Registry, toolkit, and extension runtimes
+- [`InKCre/ext-reg`](https://github.com/InKCre/ext-reg) — Extension Developer Toolkit, extension runtimes, and legacy Registry implementation
 - [`InKCre/agent-skills`](https://github.com/InKCre/agent-skills) — shared Agent asset catalog and common instructions
 
 The [contribution guide](https://inkcre.dev/developer/contributing) routes changes to their owners. The [Kotlin CameraX sample](https://github.com/InKCre/impl-kotlin) is a historical Android project.
