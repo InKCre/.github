@@ -1,9 +1,9 @@
 # Git and GitHub Governance
 
-This document is the canonical Git and GitHub workflow policy for the active
-InKCre repositories. Repository-local documentation owns implementation,
-verification, and release details; it may extend this policy but must not weaken
-it silently.
+This policy governs Git and GitHub workflows for the
+[repositories in scope](#scope-and-ownership). Each repository documents its
+implementation, verification, and release details. Local rules may extend
+this policy but must not weaken it silently.
 
 This policy defines the required baseline. Enforcement is rolled out and
 verified one repository at a time. An approved migration may differ temporarily
@@ -191,9 +191,8 @@ environment-neutral web artifact and deterministic preview alias; it does not
 imply a cloned production database or an automatically configured full-stack
 environment.
 
-`InKCre/.github` is a non-product governance carrier outside the active
-repository enforcement scope. It owns no required check, release workflow, or
-deployment workflow.
+`InKCre/.github` maintains this policy and falls outside its enforcement
+scope. It owns no required check, release workflow, or deployment workflow.
 
 ## Pull-request evidence
 
