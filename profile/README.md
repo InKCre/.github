@@ -41,16 +41,16 @@ InKCre exposes an MCP Sink: external agents can recall information, read Blocks,
 
 InKCre is a multi-repository project under active development.
 
-- [`InKCre/impl-py`](https://github.com/InKCre/impl-py) — Python peer; owns schema/migrations, `inkcre-cli`, and first-party Python extensions
-- [`InKCre/impl-ts`](https://github.com/InKCre/impl-ts) — TypeScript peer; web app, browser extension, and first-party TypeScript extensions
-- [`InKCre/impl-rs`](https://github.com/InKCre/impl-rs) — Rust core SDK and HTTP Peer
-- [`InKCre/impl-swift`](https://github.com/InKCre/impl-swift) — native macOS Peer
-- [`InKCre/ui`](https://github.com/InKCre/ui) — design system and `@inkcre/ui-web`
-- [`InKCre/docs`](https://github.com/InKCre/docs) — canonical product truth Hub and [inkcre.dev](https://inkcre.dev)
-- [`InKCre/ext-reg`](https://github.com/InKCre/ext-reg) — Extension Developer Toolkit, extension runtimes, and legacy Registry implementation
+- [`InKCre/impl-py`](https://github.com/InKCre/impl-py) — Python peer; owns schema/migrations, `inkcre-cli`, and first-party Python extensions · [Develop](https://github.com/InKCre/impl-py/blob/main/CONTRIBUTING.md)
+- [`InKCre/impl-ts`](https://github.com/InKCre/impl-ts) — TypeScript peer; web app, browser extension, and first-party TypeScript extensions · [Develop](https://github.com/InKCre/impl-ts/blob/main/CONTRIBUTING.md)
+- [`InKCre/impl-rs`](https://github.com/InKCre/impl-rs) — Rust core SDK and HTTP Peer · [Develop](https://github.com/InKCre/impl-rs/blob/main/CONTRIBUTING.md)
+- [`InKCre/impl-swift`](https://github.com/InKCre/impl-swift) — native macOS Peer · [Develop](https://github.com/InKCre/impl-swift/blob/main/docs/development.md)
+- [`InKCre/ui`](https://github.com/InKCre/ui) — design system and `@inkcre/ui-web` · [Develop](https://github.com/InKCre/ui/blob/main/CONTRIBUTING.md)
+- [`InKCre/docs`](https://github.com/InKCre/docs) — canonical product truth Hub and [inkcre.dev](https://inkcre.dev) · [Develop](https://github.com/InKCre/docs/blob/main/README.md)
+- [`InKCre/ext-reg`](https://github.com/InKCre/ext-reg) — Extension Developer Toolkit, extension runtimes, and legacy Registry implementation · [Develop](https://github.com/InKCre/ext-reg/blob/main/CONTRIBUTING.md)
 - [`InKCre/agent-skills`](https://github.com/InKCre/agent-skills) — shared Agent asset catalog and common instructions
 
-The [contribution guide](https://inkcre.dev/developer/contributing) routes changes to their owners. The [Kotlin CameraX sample](https://github.com/InKCre/impl-kotlin) is a historical Android project.
+For changes spanning repositories, see the [contribution guide](https://inkcre.dev/developer/contributing). The [Kotlin CameraX sample](https://github.com/InKCre/impl-kotlin) is a historical Android project.
 
 ## Why "InKCre"?
 
