@@ -4,6 +4,7 @@ This public `.github` repository contains InKCre's GitHub-native organization
 defaults:
 
 - [Git and GitHub governance](./GOVERNANCE.md)
+- [Verification and test policy](./TESTING.md)
 - [Contribution guide](./CONTRIBUTING.md)
 - [Organization profile](./profile/README.md)
 - [Default pull-request template](./.github/pull_request_template.md)

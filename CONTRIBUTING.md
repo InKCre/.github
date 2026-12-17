@@ -8,6 +8,8 @@ Repository-local guides own implementation, verification, and release details
 for the code or documentation being changed. They extend the organization
 policy and must not weaken it silently.
 
+Find the owner and the local starting point in the [project map](https://github.com/InKCre/.github/blob/main/profile/README.md#project-structure).
+For tooling or contributor guidance changes, verify the [developer journey](https://github.com/InKCre/.github/blob/main/TESTING.md#开发路径验收).
 See [Get involved](SUPPORT.md) for questions, bug reports, contribution opportunities, and sharing your work.
 
 ## Workflow

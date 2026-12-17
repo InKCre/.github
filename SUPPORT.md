@@ -8,6 +8,7 @@ Report a concrete bug or propose a defined task in its implementation repository
 | --------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Python peer, database contract, CLI, Python extensions          | [impl-py](https://github.com/InKCre/impl-py/issues/new/choose)           |
 | Web app, browser extension, TS SDK, Web extension distributions | [impl-ts](https://github.com/InKCre/impl-ts/issues/new/choose)           |
+| Rust SDK and HTTP peer                                         | [impl-rs](https://github.com/InKCre/impl-rs/issues/new/choose)           |
 | macOS / Swift peer                                              | [impl-swift](https://github.com/InKCre/impl-swift/issues/new/choose)     |
 | UI components and design system                                 | [ui](https://github.com/InKCre/ui/issues/new/choose)                     |
 | User manual and developer guides                                | [docs](https://github.com/InKCre/docs/issues/new/choose)                 |

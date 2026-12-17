@@ -12,15 +12,11 @@ enforcement is never permission to bypass the policy.
 
 ## Scope and ownership
 
-The enforcement scope is:
-
-- `InKCre/impl-py` — Python implementation (peer, schema/migrations authority, `inkcre-cli`, first-party Python extensions);
-- `InKCre/impl-ts` — TypeScript implementation (web peer, browser-extension peer, first-party TypeScript extensions);
-- `InKCre/impl-swift` — Swift implementation (Apple platforms);
-- `InKCre/impl-kotlin` — Kotlin implementation (Android);
-- `InKCre/ui` — design system and UI package;
-- `InKCre/docs` — shared product Hub and documentation site;
-- `InKCre/ext-reg` — Extension Developer Toolkit and legacy Registry implementation.
+The [project map](profile/README.md#project-structure) identifies owners and
+development entry points. The governance baseline covers `impl-py`, `impl-ts`,
+`impl-rs`, `impl-swift`, `ui`, `docs`, and `ext-reg`. It still applies to
+maintenance of the historical `impl-kotlin` sample. Inclusion here defines
+policy and does not attest to live branch protection.
 
 `InKCre/.github` owns this organization policy and the default contribution
 files. It does not replace product or system truth in `InKCre/docs`.
@@ -171,6 +167,8 @@ required context.
 | --- | --- | --- |
 | `impl-py` | Hermetic repository, dependency security, portable peer database, and isolated database-branch contracts | Schema-bearing images from protected main, exact-image Demo deployment, and Version PR-directed channel publication |
 | `impl-ts` | `Workspace contract`, `Dependency review`, `client-web E2E`, and `client-webext E2E`; isolated Pages preview | Focused web release build and same-run production Pages delivery |
+| `impl-rs` | Static workspace and standalone SDK checks | Linux package assembly only on explicit dispatch |
+| `impl-swift` | SwiftPM checks and standalone Core consumption | Local macOS packaging |
 | `ui` | `ui-web checks`; isolated runner-pushed Histoire preview | Changesets package publication and runner-pushed Histoire deployment |
 | `docs` | Website contract | Website release build and production Pages delivery |
 | `ext-reg` | Registry and Toolkit checks | Extension package publication. The public Registry and its PR preview deployment are retired. |
