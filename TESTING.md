@@ -71,6 +71,13 @@ An automated test is justified when:
 Prefer black-box end-to-end tests. A lower-level automated test needs stronger evidence that the
 public boundary cannot provide useful, reliable, or affordable feedback.
 
+Synthetic fixtures must preserve basic physical and contextual coherence for the exercised
+boundary, especially in live AI or Agent acceptance suites. Strong reasoning models evaluate
+provenance, timing, media facts, and content consistency together; a shortcut fixture with
+contradictory metadata or implausible pacing (for example, stuffing a 30-minute transcript into a
+9-second clip or pairing unrelated visuals with a transcript) can cause the model under test to
+legitimately question the distorted input instead of exercising the target workflow.
+
 ## Existing Admitted Suites
 
 Existing automation is not automatically justified by age. Repositories should periodically remove
