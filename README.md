@@ -1,11 +1,22 @@
 # InKCre · Community and project guide
 
 [InKCre](profile/README.md) is a self-hosted personal knowledge base for people, apps and AI agents.
-Explore how to reuse notes, bookmarks, email and files across tools, with the original sources behind your conclusions.
+You can keep reading, taking notes and receiving email in different places. InKCre lets you connect the material across those tools and trace what you learned back to the original sources.
 
-- [Run the Python server or connect an AI assistant over MCP](https://github.com/InKCre/impl-py)
-- [Use the web app and browser extension](https://github.com/InKCre/impl-ts) or [collect files on macOS](https://github.com/InKCre/impl-swift)
-- [Find a repository](profile/README.md#project-structure) · [Get help](SUPPORT.md) · [Join a discussion](https://github.com/orgs/InKCre/discussions)
+[Python server](https://github.com/InKCre/impl-py) · [Self-host](https://inkcre.dev/self-hosted/) · [Connect to an instance](https://inkcre.dev/guide/connect) · [Project map](profile/README.md#project-structure) · [Get help](SUPPORT.md) · [Discussions](https://github.com/orgs/InKCre/discussions)
+
+## Personal knowledge management across apps
+
+Start with a question you already have. Each example uses a different part of the same knowledge base.
+
+| What do you need? | Where to start |
+| --- | --- |
+| “How do I keep a quote with its source?” | Use the [web clipper](https://github.com/InKCre/impl-ts) to save just the passage you need. Search it later alongside your notes and open the source link. |
+| “Which articles did that newsletter recommend?” | [Follow the links in an issue](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#从一期刊物补采推荐原文) or set rules for future issues. |
+| “Can I still use an email archive from my old account?” | [Preview an EML file or import MBOX or Maildir](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#导入本地邮件归档), including attachments. |
+| “Can I bring my existing files?” | [Choose folders on your Mac](https://github.com/InKCre/impl-swift). Collect text from supported files and decide which originals to archive. |
+
+**中文入口**　想用已有的资料做个人知识管理？试试[网页剪藏](https://github.com/InKCre/impl-ts)、[整理订阅邮件](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#为选定刊物开启自动整理)，或把 [Mac 里的文件](https://github.com/InKCre/impl-swift)接入个人知识库。
 
 ## How does AI agent memory work in InKCre?
 
