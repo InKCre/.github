@@ -1,41 +1,43 @@
 # InKCre
 
-**Information → Knowledge → Creation**
+**What you learn in one app should help you in the next.**
 
-InKCre is an open-source, self-hostable system for **collecting, organizing, and reusing information — for people and agents**. It brings information from different sources into one durable, graph-based **info-base**, so what you have already encountered stays useful in future work.
+InKCre is an open-source, self-hosted personal knowledge base for people, apps and AI agents.
+Bring together notes, bookmarks, RSS feeds, email and local files. Connect a conclusion to the sources behind it, then put that work to use in a new project, another app or a fresh AI conversation.
 
-[Website](https://inkcre.dev) · [Developer Guide](https://inkcre.dev/developer/) · [Architecture](https://inkcre.dev/developer/architecture)
+[Get started](https://inkcre.dev/getting-started) · [Self-host](https://inkcre.dev/self-hosted/) · [Web app & browser extension](https://github.com/InKCre/impl-ts) · [Connect an AI assistant](https://inkcre.dev/guide/sinks/chatgpt) · [Build an extension](https://github.com/InKCre/ext-reg)
 
-[Discussions](https://github.com/orgs/InKCre/discussions) · [Get involved](https://github.com/InKCre/.github/blob/main/SUPPORT.md) · [Current work](https://github.com/orgs/InKCre/projects/12)
+**InKCre（第三持存）** 是一个开源、可自部署的个人知识库。收藏时，你可以还不知道它有什么用。等到写文章、准备会面或[核对一笔旧账](https://github.com/InKCre/impl-py/blob/main/extensions/accounting/README.md#账单导入与银行对账)，你和 AI 助手都能沿着过去理清的联系，找到依据，接着做下去。
 
-## The idea
+## Two newsletters cite a study. Is that two pieces of evidence?
 
-Information is scattered across messages, feeds, documents, and apps. Capturing it is only the first step — the harder problem is making it remain useful after its original context has passed.
+On Monday, a newsletter says a new study settles a debate. On Friday, another writer reads the same study and disagrees. Months later, you're preparing a talk.
 
-InKCre's answer is a graph-based **info-base**:
+- **When you read**, InKCre can [follow links in selected newsletters](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#为选定刊物开启自动整理) and save the public articles it can access. You choose the rules.
+- **When you compare**, keep both writers' interpretations, the study and your own conclusion distinct. A [synthesis](https://github.com/InKCre/impl-py/blob/main/docs/30-unit-tdd/organization.md#单篇摘要与多来源综合) links back to the materials it draws on.
+- **When you present**, start with your conclusion and follow those links back. You have two perspectives on one study. Now you can show your audience exactly where the disagreement begins.
 
-- A **Block** is one persisted information unit. A **Relation** is a directed semantic connection between Blocks.
-- **Sources** collect from external systems. **Resolvers** interpret content with graph context. **Storage** owns the bytes. **Sinks** project the info-base into downstream apps and agents.
-- **Retrieval** exposes lexical, semantic, and graph-navigation primitives — composed per task, not hidden behind one search box.
-- **Organization** is explicit and additive: rumination, refinement, synthesis, supersession, evidence stance, referent anchoring, duplicate assertion. Collection does not auto-trigger AI processing.
+## What else can you do with the same collection?
 
-Provenance is preserved end-to-end: source-authored facts, raw content, Resolver-derived meaning, and model-authored interpretation stay distinguishable.
+- **Prepare for a meeting.** A collaborator changed jobs. [Connect their old and new addresses](https://github.com/InKCre/impl-py/blob/main/extensions/people/docs/global/index.md#从已确认的人物找到邮件和邀请) and look up correspondence and calendar invitations across both.
+- **Keep using an old mailbox.** [Import MBOX, Maildir or EML](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#导入本地邮件归档) to read messages and attachments without signing back in.
+- **Do the bookkeeping.** Pass a supported statement from an email attachment to the [accounting extension](https://github.com/InKCre/impl-py/blob/main/extensions/accounting/README.md#账单导入与银行对账). Review draft entries and trace each one back to the original file.
 
-## For agents
+## Can I use InKCre for AI agent memory?
 
-InKCre exposes an MCP Sink: external agents can recall information, read Blocks, expand graph context, find paths, and invoke typed Resolver methods. Agents can also participate in Organization — bounded graph operations validated against structural invariants.
+Yes, for information you keep in your own knowledge base. Connect an authorized assistant to the [MCP server](https://github.com/InKCre/impl-py/blob/main/docs/30-unit-tdd/mcp-sink.md) and try a request like this in a new conversation.
 
-## Engineering boundaries
+> We're meeting again tomorrow. What did we promise last time? Check for later changes, quote the relevant messages and tell me what's still unclear.
 
-<details>
-<summary>Click to expand</summary>
+An agent can combine full-text search, semantic search and graph traversal, then read the underlying records. Available tools depend on your configuration and permissions. Connecting over MCP alone doesn't save chat history. Writing back a result requires an authorized action.
 
-- **Authoritative graph, derived support** — Blocks and Relations are authoritative; embeddings and lexical records are derived and rebuildable.
-- **Interpretation and bytes are different responsibilities** — Resolvers own meaning; Storage owns bytes.
-- **Persisted information outlives runtime enablement** — an installed decoder continues to interpret its persisted Blocks even when its Source is disabled.
-- **Peers around shared authority** — Python, TypeScript, Rust, and macOS Peers share one info-base. PostgreSQL owns shared persisted state.
+## Build on what people already have
 
-</details>
+A new app can work with information collected before the app existed. A new source can supply material to existing apps. They share one PostgreSQL knowledge graph.
+
+- A **Block** is an independently addressable item, such as a message or an attachment. A **Relation** records a directed connection, such as which sources support a conclusion.
+- **Sources** collect material. **Storage** supplies the bytes. **Resolvers** interpret what was saved. **Sinks** make it available to other tools.
+- The saved records and relationships outlive individual collection jobs. Search indexes can be rebuilt. [Architecture](https://inkcre.dev/developer/architecture) · [Developer guide](https://inkcre.dev/developer/)
 
 ## Project structure
 
@@ -51,6 +53,8 @@ InKCre is a multi-repository project under active development.
 - [`InKCre/agent-skills`](https://github.com/InKCre/agent-skills) — shared Agent asset catalog and common instructions
 
 For changes spanning repositories, see the [contribution guide](https://inkcre.dev/developer/contributing). The [Kotlin CameraX sample](https://github.com/InKCre/impl-kotlin) is a historical Android project.
+
+[Discussions](https://github.com/orgs/InKCre/discussions) · [Get help](https://github.com/InKCre/.github/blob/main/SUPPORT.md) · [Current work](https://github.com/orgs/InKCre/projects/12)
 
 ## Why "InKCre"?
 
