@@ -1,65 +1,61 @@
-# ![InKCre · A personal knowledge base for your apps and AI](https://raw.githubusercontent.com/InKCre/.github/main/.github/banner.svg)
+# InKCre
 
-[English](https://github.com/InKCre/.github/blob/main/profile/README.md) · **简体中文**
+[English](README.md) · **简体中文**
 
-**InKCre（第三持存）是一个可自部署的开源个人知识库。** 今天在浏览器里留下一段原文，几个月后，换个应用或开一次新的 AI 对话，仍能接着上次的发现往下做。
+**收藏过，就该找得到。**
 
-[开始使用](https://inkcre.dev/getting-started) · [自行部署](https://inkcre.dev/self-hosted/) · [打开 Web 应用](https://app.inkcre.dev/) · [连接 AI 助手](https://inkcre.dev/guide/sinks/chatgpt) · [参与开发](#项目地图)
+文章在 RSS 阅读器里，帖子在推特书签里，项目躺在 GitHub Stars 里，收据埋在旧邮箱里。每个地方都有自己的搜索框，有的还根本不好用。
 
-## 两封邮件都提到同一项研究，算几份证据？
+InKCre 把它们收进你自己部署的一个数据库。你可以一次搜遍所有内容，也可以让 Claude、ChatGPT 等 AI 助手替你去找。
 
-周一，一位作者说新研究已经平息了争议。周五，另一位作者读了同一项研究，得出了不同结论。几个月后，你要在一次分享里谈起它，只记得当时的分歧，早就想不起原文在哪儿。
+**[用 Docker 试一试 →](https://github.com/InKCre/impl-py/blob/main/README.zh-CN.md#用-docker-试一试)**
 
-1. **留下出处。** 给选中的刊物[配置自动整理](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#为选定刊物开启自动整理)，让 InKCre 沿着推荐链接保存能访问的公开文章。
-2. **比较解读。** 打开原邮件，把两人的解读与研究原文放在一起读。你还可以从[综合结论追溯到各份材料](https://github.com/InKCre/impl-py/blob/main/docs/30-unit-tdd/organization.md#单篇摘要与多来源综合)，看清两种观点是否只依赖一份证据。
-3. **接着用。** 准备分享时，你和获准访问的助手都能回到原文，说明分歧到底出在哪里。
+## 记得内容，不记得标题
 
-[用你收到的一期邮件试试。](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#从一期刊物补采推荐原文)
+> 有个人受够了自己运维 Postgres，把小网站都换成了 SQLite。我是在哪儿看到的？
 
-## 同一份资料，还能用在哪儿？
+搜 `sqlite postgres`，InKCre 给出的第一条是：
 
-- **写作。** 阅读时[剪下选文](https://github.com/InKCre/impl-ts)，以后把它和笔记、[Mac 上的文件](https://github.com/InKCre/impl-swift)放在一起查找。
-- **准备会面。** 同事换了工作，把[新旧邮箱关联到同一个人](https://github.com/InKCre/impl-py/blob/main/extensions/people/docs/global/index.md#从已确认的人物找到邮件和邀请)，回顾往来邮件和日历邀请。
-- **迁移旧邮箱。** [导入 MBOX、Maildir 或 EML](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#导入本地邮件归档)，以后查阅来信和附件无需再登录旧账户。
-- **对账。** 把支持的账单附件交给[会计扩展](https://github.com/InKCre/impl-py/blob/main/extensions/accounting/README.md#账单导入与银行对账)，核对交易后生成凭证草稿，日后还能追到原始文件。
+> **Some notes on starting to use Django**
+>
+> …After having a bad experience trying to operate Postgres and not being able to understand what was going on, I decided to run all of my small websites with SQLite instead…
+>
+> [jvns.ca](https://jvns.ca/blog/2026/01/27/some-notes-on-starting-to-use-django/)
 
-## 怎样给 AI 助手接上记忆？
+标题里两个词都没有。InKCre 存下了全文，所以能找到，出处的链接也一并留着。这是用 Docker 装好、收进一个公开博客后的真实搜索结果。
 
-通过 [MCP 服务](https://github.com/InKCre/impl-py/blob/main/docs/30-unit-tdd/mcp-sink.md)连接获准访问的助手。在一次新对话里，试着这样问。
+## 可以用它做什么
 
-> 明天又要见面了。上次我们答应了什么？查一下后面有没有变动，引用原话，标出还不确定的地方。
+**把收藏过的东西找回来。** RSS 文章、GitHub Stars、推特书签、Telegram 消息、邮件刊物和网页剪藏，用一个搜索框就能找。原帖后来被删了，已经收进来的文字还在。
 
-助手可以组合全文检索、语义搜索和关系遍历，读取信息库里已有的记录。可用工具取决于配置和权限。连接 MCP 不会自动保存对话，写回新结论需要单独授权。
+**让 AI 用上你读过的东西。** 通过 MCP 接上 AI 助手，直接问自己的资料。它会去读找到的内容，也能告诉你出自哪里，不用每次开新对话都复制粘贴一遍笔记。
 
-## 在已有资料上开发新应用
+**翻旧邮件。** 导入 mbox、Maildir、EML 格式的邮件，或者用 IMAP 连上邮箱。邮件、订阅刊物和往来的人，都能和其他资料一起查。
 
-新应用可以使用它诞生之前积累的资料，新来源也能为已有应用供给材料。它们共用 PostgreSQL 中的知识图谱。
+**处理日常记录。** 日历、待办、通讯录和账本也可以放进来。接入的 AI 可以搜索这些资料，但要改动日历或账本，得先由你授权对应的扩展。
 
-- **Block** 可以独立寻址，例如一封邮件或一份附件。**Relation** 记录有方向的联系，例如某条结论有哪些来源。
-- **Source** 采集资料，**Storage** 提供原始字节，**Resolver** 解释内容，**Sink** 让其他工具使用这些资料。
-- 采集任务结束后，记录和关系仍然保留，检索索引可以重建。[架构](https://inkcre.dev/developer/architecture) · [开发指南](https://inkcre.dev/developer/)
+**接入还不支持的来源。** 每个来源都是一个扩展，可以直接安装，也可以[自己写](https://inkcre.dev/developer/ecosystem/)。
 
-## 项目地图
+每条资料都连着它的出处和相关内容，可以从一封邮件找到发件人，也可以从一条书签找到它引用的帖子。
 
-从你熟悉的语言或想改进的应用开始。每种语言实现都提供自己的 Core SDK，例如 Web 应用和浏览器扩展共用 TypeScript SDK。
+## 适合你吗
 
-| 语言实现 | Core SDK | 应用和工具 |
-| --- | --- | --- |
-| [Python](https://github.com/InKCre/impl-py) | [`inkcre_core`](https://github.com/InKCre/impl-py/tree/main/inkcre_core) | [支持 MCP 的 HTTP 服务](https://github.com/InKCre/impl-py/tree/main/app)、[`inkcre-cli`](https://github.com/InKCre/impl-py/tree/main/cli) |
-| [TypeScript](https://github.com/InKCre/impl-ts) | [`@inkcre/core`](https://github.com/InKCre/impl-ts/tree/main/packages/core) | [Web 应用](https://github.com/InKCre/impl-ts/tree/main/apps/web)、[浏览器扩展](https://github.com/InKCre/impl-ts/tree/main/apps/webext) |
-| [Rust](https://github.com/InKCre/impl-rs) | [`inkcre-core`](https://github.com/InKCre/impl-rs/tree/main/crates/core) | [HTTP 服务](https://github.com/InKCre/impl-rs/tree/main/crates/app)、[CLI](https://github.com/InKCre/impl-rs/tree/main/crates/cli) |
-| [Swift](https://github.com/InKCre/impl-swift) | [`PeerCore`](https://github.com/InKCre/impl-swift/tree/main/Packages/PeerCore) | [InKCre for Mac](https://github.com/InKCre/impl-swift/tree/main/Sources/InKCreApp) |
+如果你的资料散在好几个平台，希望放在自己掌控的服务器上，也会用 Docker 和命令行，InKCre 就适合你。关键词搜索不依赖任何 AI 服务。
 
-Python 实现维护共享数据库结构和迁移。第一方扩展在相应实现的仓库里维护。
+如果你主要想要一个好用的书签应用，或者找个地方写笔记，[有更合适的工具](https://github.com/InKCre/impl-py/blob/main/README.zh-CN.md#什么时候该选别的工具)。InKCre 还在积极开发，Mac 应用目前需要自己从源码构建。
 
-开发指引 · [Python](https://github.com/InKCre/impl-py/blob/main/CONTRIBUTING.md) · [TypeScript](https://github.com/InKCre/impl-ts/blob/main/CONTRIBUTING.md) · [Rust](https://github.com/InKCre/impl-rs/blob/main/CONTRIBUTING.md) · [Swift](https://github.com/InKCre/impl-swift/blob/main/docs/development.md)
+## 代码仓库
 
-要接入新来源，可以从[扩展工具包](https://github.com/InKCre/ext-reg)和 [RSS 采集扩展](https://github.com/InKCre/impl-py/tree/main/extensions/rss)入手。共享资源包括[界面组件](https://github.com/InKCre/ui)、[产品规格和手册](https://github.com/InKCre/docs)、[编码助手指引](https://github.com/InKCre/agent-skills)。[Kotlin CameraX](https://github.com/InKCre/impl-kotlin) 是历史示例。
+| 仓库 | 内容 |
+| --- | --- |
+| **[impl-py](https://github.com/InKCre/impl-py)** | **从这里开始。** 服务端、命令行工具、MCP 服务器和大部分来源 |
+| [impl-ts](https://github.com/InKCre/impl-ts) | [网页应用](https://app.inkcre.dev)，以及 Chrome、Firefox 扩展 |
+| [impl-swift](https://github.com/InKCre/impl-swift) | Mac 应用，收集你指定文件夹里的文件 |
+| [impl-rs](https://github.com/InKCre/impl-rs) | 使用同一数据库的 Rust 服务端和开发库 |
+| [ext-reg](https://github.com/InKCre/ext-reg) | 开发和发布扩展的工具 |
+| [ui](https://github.com/InKCre/ui) | 设计系统和 [Vue 组件](https://design.inkcre.dev) |
+| [docs](https://github.com/InKCre/docs) | 产品文档和 [inkcre.dev](https://inkcre.dev) |
 
-挑一个[待解决的问题](https://github.com/issues?q=org%3AInKCre+is%3Aissue+is%3Aopen)，或者[提出想法](https://github.com/orgs/InKCre/discussions/categories/ideas)。跨仓改动请看[贡献指南](https://inkcre.dev/developer/contributing)。
+有问题或想法，欢迎来[讨论区](https://github.com/orgs/InKCre/discussions)。想参与开发，请看[贡献指南](https://inkcre.dev/developer/contributing)。
 
-[讨论](https://github.com/orgs/InKCre/discussions) · [获取帮助](https://github.com/InKCre/.github/blob/main/SUPPORT.md) · [当前工作](https://github.com/orgs/InKCre/projects/12)
-
-## 名字的由来
-
-InKCre 取自 **In**formation、**K**nowledge、**Cre**ation，读音接近英文的 *increase*。中文名是**第三持存**。
+InKCre 取自 **In**formation → **K**nowledge → **Cre**ation（信息、知识、创造），读音接近 *increase*。
