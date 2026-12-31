@@ -14,9 +14,7 @@
 2. **比较解读。** 打开原邮件，把两人的解读与研究原文放在一起读。你还可以从[综合结论追溯到各份材料](https://github.com/InKCre/impl-py/blob/main/docs/30-unit-tdd/organization.md#单篇摘要与多来源综合)，看清两种观点是否只依赖一份证据。
 3. **接着用。** 准备分享时，你和获准访问的助手都能回到原文，说明分歧到底出在哪里。
 
-![在 InKCre 阅读 Python Weekly，左侧是本期目录，右侧是选中的推荐内容](https://raw.githubusercontent.com/InKCre/impl-py/main/extensions/mail/docs/global/images/newsletter-reading-desktop.png)
-
-*在 Web 应用里，按目录切换同一期刊物的推荐内容。[用你收到的一期邮件试试。](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#从一期刊物补采推荐原文)*
+[用你收到的一期邮件试试。](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#从一期刊物补采推荐原文)
 
 ## 同一份资料，还能用在哪儿？
 

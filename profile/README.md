@@ -14,9 +14,7 @@ On Monday, one writer says a new study settles a debate. On Friday, another read
 2. **Compare the accounts.** Open the issue, read each writer’s interpretation and [trace a synthesis back to its sources](https://github.com/InKCre/impl-py/blob/main/docs/30-unit-tdd/organization.md#单篇摘要与多来源综合). Two perspectives may rest on just one study.
 3. **Use the work again.** When preparing a talk, you or an authorized assistant can return to the study and show exactly where the interpretations diverge.
 
-![InKCre displaying a Python Weekly issue, its table of contents and a selected recommendation](https://raw.githubusercontent.com/InKCre/impl-py/main/extensions/mail/docs/global/images/newsletter-reading-desktop.png)
-
-*Inside the web app, move between the recommendations in one issue of Python Weekly. [Try it with a newsletter you receive.](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#从一期刊物补采推荐原文)*
+[Try it with a newsletter you receive.](https://github.com/InKCre/impl-py/blob/main/extensions/mail/docs/user/README.md#从一期刊物补采推荐原文)
 
 ## What else can you do with the same collection?
 
