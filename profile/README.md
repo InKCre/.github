@@ -41,12 +41,21 @@ A new app can work with information collected before the app existed. A new sour
 
 ## Project structure
 
-InKCre is a multi-repository project under active development.
+Choose an implementation by the app you want to run or the language you use. Each implementation provides a Core SDK for building your own apps. The web app and browser extension, for example, share the TypeScript SDK.
 
-- [`InKCre/impl-py`](https://github.com/InKCre/impl-py) — Python peer; owns schema/migrations, `inkcre-cli`, and first-party Python extensions · [Develop](https://github.com/InKCre/impl-py/blob/main/CONTRIBUTING.md)
-- [`InKCre/impl-ts`](https://github.com/InKCre/impl-ts) — TypeScript peer; web app, browser extension, and first-party TypeScript extensions · [Develop](https://github.com/InKCre/impl-ts/blob/main/CONTRIBUTING.md)
-- [`InKCre/impl-rs`](https://github.com/InKCre/impl-rs) — Rust core SDK and HTTP Peer · [Develop](https://github.com/InKCre/impl-rs/blob/main/CONTRIBUTING.md)
-- [`InKCre/impl-swift`](https://github.com/InKCre/impl-swift) — native macOS Peer · [Develop](https://github.com/InKCre/impl-swift/blob/main/docs/development.md)
+| Implementation | Core SDK | Apps and tools |
+| --- | --- | --- |
+| [Python](https://github.com/InKCre/impl-py) | [`inkcre_core`](https://github.com/InKCre/impl-py/tree/main/inkcre_core) | [HTTP server with MCP support](https://github.com/InKCre/impl-py/tree/main/app) and [`inkcre-cli`](https://github.com/InKCre/impl-py/tree/main/cli) |
+| [TypeScript](https://github.com/InKCre/impl-ts) | [`@inkcre/core`](https://github.com/InKCre/impl-ts/tree/main/packages/core) | [Web app](https://github.com/InKCre/impl-ts/tree/main/apps/web) and [browser extension](https://github.com/InKCre/impl-ts/tree/main/apps/webext) |
+| [Rust](https://github.com/InKCre/impl-rs) | [`inkcre-core`](https://github.com/InKCre/impl-rs/tree/main/crates/core) | [HTTP server](https://github.com/InKCre/impl-rs/tree/main/crates/app) and [CLI](https://github.com/InKCre/impl-rs/tree/main/crates/cli) |
+| [Swift](https://github.com/InKCre/impl-swift) | [`PeerCore`](https://github.com/InKCre/impl-swift/tree/main/Packages/PeerCore) | [InKCre for Mac](https://github.com/InKCre/impl-swift/tree/main/Sources/InKCreApp) |
+
+The Python implementation maintains the shared database schema and migrations. First-party extensions live alongside their respective implementations.
+
+Development guides · [Python](https://github.com/InKCre/impl-py/blob/main/CONTRIBUTING.md) · [TypeScript](https://github.com/InKCre/impl-ts/blob/main/CONTRIBUTING.md) · [Rust](https://github.com/InKCre/impl-rs/blob/main/CONTRIBUTING.md) · [Swift](https://github.com/InKCre/impl-swift/blob/main/docs/development.md)
+
+### Shared resources
+
 - [`InKCre/ui`](https://github.com/InKCre/ui) — design system and `@inkcre/ui-web` · [Develop](https://github.com/InKCre/ui/blob/main/CONTRIBUTING.md)
 - [`InKCre/docs`](https://github.com/InKCre/docs) — canonical product truth Hub and [inkcre.dev](https://inkcre.dev) · [Develop](https://github.com/InKCre/docs/blob/main/README.md)
 - [`InKCre/ext-reg`](https://github.com/InKCre/ext-reg) — Extension Developer Toolkit, extension runtimes, and legacy Registry implementation · [Develop](https://github.com/InKCre/ext-reg/blob/main/CONTRIBUTING.md)
